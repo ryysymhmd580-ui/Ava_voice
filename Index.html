@@ -22,8 +22,8 @@
     </section>
 
     <nav class="tabs" aria-label="انتخاب ابزار">
-      <button class="tab active" type="button" data-panel="speech-panel">صدا به متن</button>
-      <button class="tab" type="button" data-panel="read-panel">متن به صدا</button>
+      <button class="tab active" type="button" data-panel="speech-panel" aria-selected="true">صدا به متن</button>
+      <button class="tab" type="button" data-panel="read-panel" aria-selected="false">متن به صدا</button>
     </nav>
 
     <section class="tool-card" id="speech-panel">
@@ -46,7 +46,7 @@
       <label class="upload-box" for="audio-file">
         <span class="upload-symbol">↑</span>
         <strong>انتخاب فایل صوتی</strong>
-        <small>برای شنیدن و بررسی فایل؛ تبدیل خودکار فایل در این نسخه فعال نیست.</small>
+        <small>فعلاً می‌توانی فایل را انتخاب و پخش کنی؛ تبدیل فایل به متن هنوز فعال نشده است.</small>
       </label>
       <input id="audio-file" type="file" accept="audio/*" hidden>
       <audio id="audio-preview" controls hidden></audio>
@@ -87,5 +87,4 @@
   <footer>آوا · ابزار تبدیل صدا و متن</footer>
   <script src="script.js"></script>
 </body>
-  </html>
-  
+</html>
