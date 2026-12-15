@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="ابزار ساده تبدیل گفتار به متن و متن به گفتار به فارسی و انگلیسی.">
+  <meta name="description" content="آوا؛ ابزار آنلاین تبدیل گفتار به متن و متن به گفتار.">
   <title>آوا | تبدیل صدا و متن</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="آوا، صفحه اصلی"><span class="brand-mark">آ</span><span>آوا</span></a>
-    <span class="header-note">ابزار تبدیل صدا و متن</span>
+    <a class="brand" href="./" aria-label="آوا، صفحه اصلی"><span class="brand-mark">آ</span><span>آوا</span></a>
+    <span class="header-note">ابزار آنلاین تبدیل صدا و متن</span>
   </header>
 
   <main class="page">
     <section class="intro">
       <p class="eyebrow">ساده، سریع، کاربردی</p>
       <h1>صدایت را به متن،<br>متنت را به صدا تبدیل کن.</h1>
-      <p class="intro-copy">برای شروع یکی از ابزارهای زیر را انتخاب کن. فعلاً فارسی و انگلیسی پشتیبانی می‌شوند.</p>
+      <p class="intro-copy">برای شروع یکی از ابزارهای زیر را انتخاب کن. فارسی و انگلیسی.</p>
     </section>
 
     <nav class="tabs" aria-label="انتخاب ابزار">
@@ -33,27 +33,33 @@
       </div>
       <label class="field-label" for="speech-language">زبان گفتار</label>
       <select id="speech-language" class="select">
-        <option value="fa-IR">فارسی</option>
-        <option value="en-US">English</option>
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
       </select>
+
       <div class="record-area">
         <button id="record-button" class="record-button" type="button">
-          <span class="mic-icon">🎙</span><span id="record-label">شروع صحبت</span>
+          <span class="mic-icon">🎙</span><span id="record-label">شروع ضبط</span>
         </button>
         <p id="record-status" class="status" aria-live="polite">برای شروع، اجازه دسترسی به میکروفون را بده.</p>
       </div>
+
       <div class="or-divider"><span>یا فایل صوتی انتخاب کن</span></div>
       <label class="upload-box" for="audio-file">
         <span class="upload-symbol">↑</span>
         <strong>انتخاب فایل صوتی</strong>
-        <small>فعلاً می‌توانی فایل را انتخاب و پخش کنی؛ تبدیل فایل به متن هنوز فعال نشده است.</small>
+        <small>فایل صوتی به سرور آوا فرستاده و به متن تبدیل می‌شود.</small>
       </label>
       <input id="audio-file" type="file" accept="audio/*" hidden>
-      <audio id="audio-preview" controls hidden></audio>
       <p id="file-name" class="file-name" aria-live="polite"></p>
-      <div class="result-heading"><label class="field-label" for="speech-result">متن تشخیص‌داده‌شده</label><button class="text-button" id="copy-speech" type="button">کپی متن</button></div>
-      <textarea id="speech-result" class="text-area" rows="6" placeholder="متن گفتار اینجا نمایش داده می‌شود..."></textarea>
-      <p class="fine-print">دقت تشخیص به مرورگر، کیفیت میکروفون، لهجه و سروصدای محیط بستگی دارد. متن را قبل از استفاده مهم بازبینی کن.</p>
+      <button id="transcribe-file" class="button dark full" type="button" disabled>تبدیل فایل به متن</button>
+
+      <div class="result-heading">
+        <label class="field-label" for="speech-result">متن تشخیص‌داده‌شده</label>
+        <button class="text-button" id="copy-speech" type="button">کپی متن</button>
+      </div>
+      <textarea id="speech-result" class="text-area" rows="6" placeholder="متن تبدیل‌شده اینجا نمایش داده می‌شود..."></textarea>
+      <p class="fine-print">ضبط میکروفون پس از زدن «پایان ضبط» برای پردازش به سرور ارسال می‌شود؛ متن زنده و کلمه‌به‌کلمه نیست.</p>
     </section>
 
     <section class="tool-card" id="read-panel" hidden>
@@ -75,15 +81,14 @@
         <button id="pause-button" class="button light" type="button">توقف موقت</button>
         <button id="stop-button" class="button light" type="button">پایان</button>
       </div>
-      <p id="read-status" class="status" aria-live="polite">صدای قابل انتخاب به امکانات دستگاه و مرورگر بستگی دارد.</p>
+      <p id="read-status" class="status" aria-live="polite">این نسخه از صدای موجود در مرورگر یا دستگاه استفاده می‌کند.</p>
     </section>
 
     <section class="notice">
-      <strong>درباره نسخه فعلی</strong>
-      <p>تبدیل گفتار زنده و خواندن متن از قابلیت‌های مرورگر استفاده می‌کنند. تبدیل فایل صوتی به متن هنوز به موتور پردازش فایل نیاز دارد و در مرحله بعد اضافه می‌شود؛ این صفحه فعلاً فایل را فقط برای پخش انتخاب می‌کند.</p>
+      <strong>درباره حریم خصوصی</strong>
+      <p>برای تبدیل گفتار، فایل صوتی به سرویس پردازش Cloudflare ارسال می‌شود. فایل‌ها در این کد در فضای ذخیره‌سازی دائمی سایت نگهداری نمی‌شوند.</p>
     </section>
   </main>
-
   <footer>آوا · ابزار تبدیل صدا و متن</footer>
   <script src="script.js"></script>
 </body>
