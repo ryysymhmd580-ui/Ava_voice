@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="آوا؛ ابزار آنلاین تبدیل گفتار به متن و متن به گفتار.">
+  <title>آوا | تبدیل صدا و متن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="آوا، صفحه اصلی"><span class="brand-mark">آ</span><span>آوا</span></a>
+    <span class="header-note">ابزار آنلاین تبدیل صدا و متن</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">ساده، سریع، کاربردی</p>
+      <h1>صدایت را به متن،<br>متنت را به صدا تبدیل کن.</h1>
+      <p class="intro-copy">برای شروع یکی از ابزارهای زیر را انتخاب کن. فارسی و انگلیسی.</p>
+    </section>
+
+    <nav class="tabs" aria-label="انتخاب ابزار">
+      <button class="tab active" type="button" data-panel="speech-panel" aria-selected="true">صدا به متن</button>
+      <button class="tab" type="button" data-panel="read-panel" aria-selected="false">متن به صدا</button>
+    </nav>
+
+    <section class="tool-card" id="speech-panel">
+      <div class="card-heading">
+        <div><span class="step">ابزار ۰۱</span><h2>تبدیل صدا به متن</h2></div>
+        <span class="round-icon" aria-hidden="true">♫</span>
+      </div>
+      <label class="field-label" for="speech-language">زبان گفتار</label>
+      <select id="speech-language" class="select">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+      </select>
+
+      <div class="record-area">
+        <button id="record-button" class="record-button" type="button">
+          <span class="mic-icon">🎙</span><span id="record-label">شروع ضبط</span>
+        </button>
+        <p id="record-status" class="status" aria-live="polite">برای شروع، اجازه دسترسی به میکروفون را بده.</p>
+      </div>
+
+      <div class="or-divider"><span>یا فایل صوتی انتخاب کن</span></div>
+      <label class="upload-box" for="audio-file">
+        <span class="upload-symbol">↑</span>
+        <strong>انتخاب فایل صوتی</strong>
+        <small>فایل صوتی به سرور آوا فرستاده و به متن تبدیل می‌شود.</small>
+      </label>
+      <input id="audio-file" type="file" accept="audio/*" hidden>
+      <p id="file-name" class="file-name" aria-live="polite"></p>
+      <button id="transcribe-file" class="button dark full" type="button" disabled>تبدیل فایل به متن</button>
+
+      <div class="result-heading">
+        <label class="field-label" for="speech-result">متن تشخیص‌داده‌شده</label>
+        <button class="text-button" id="copy-speech" type="button">کپی متن</button>
+      </div>
+      <textarea id="speech-result" class="text-area" rows="6" placeholder="متن تبدیل‌شده اینجا نمایش داده می‌شود..."></textarea>
+      <p class="fine-print">ضبط میکروفون پس از زدن «پایان ضبط» برای پردازش به سرور ارسال می‌شود؛ متن زنده و کلمه‌به‌کلمه نیست.</p>
+    </section>
+
+    <section class="tool-card" id="read-panel" hidden>
+      <div class="card-heading">
+        <div><span class="step">ابزار ۰۲</span><h2>تبدیل متن به صدا</h2></div>
+        <span class="round-icon" aria-hidden="true">◖</span>
+      </div>
+      <label class="field-label" for="read-language">زبان متن</label>
+      <select id="read-language" class="select">
+        <option value="fa-IR">فارسی</option>
+        <option value="en-US">English</option>
+      </select>
+      <label class="field-label" for="voice-select">صدای گوینده</label>
+      <select id="voice-select" class="select"><option value="">صدای پیش‌فرض دستگاه</option></select>
+      <label class="field-label" for="read-text">متن موردنظر</label>
+      <textarea id="read-text" class="text-area" rows="7" placeholder="متن فارسی یا انگلیسی را اینجا بنویس..."></textarea>
+      <div class="controls-row">
+        <button id="speak-button" class="button dark" type="button">▶ پخش صدا</button>
+        <button id="pause-button" class="button light" type="button">توقف موقت</button>
+        <button id="stop-button" class="button light" type="button">پایان</button>
+      </div>
+      <p id="read-status" class="status" aria-live="polite">این نسخه از صدای موجود در مرورگر یا دستگاه استفاده می‌کند.</p>
+    </section>
+
+    <section class="notice">
+      <strong>درباره حریم خصوصی</strong>
+      <p>برای تبدیل گفتار، فایل صوتی به سرویس پردازش Cloudflare ارسال می‌شود. فایل‌ها در این کد در فضای ذخیره‌سازی دائمی سایت نگهداری نمی‌شوند.</p>
+    </section>
+  </main>
+  <footer>آوا · ابزار تبدیل صدا و متن</footer>
+  <script src="script.js"></script>
+</body>
+</html>
