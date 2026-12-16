@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   // آدرس Worker را پس از انتشار، در مرحله بعد اینجا قرار می‌دهیم.
-  const API_BASE_URL = "PASTE_WORKER_URL_HERE";
+  const API_BASE_URL = "https://ava-voice-api.ryysymhmd580.workers.dev";
   const $ = (id) => document.getElementById(id);
 
   document.querySelectorAll(".tab").forEach(tab => {
